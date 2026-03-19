@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FuelIQ — Vehicle Cost Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <section id="hero">
+    <div class="hero-bg">
+      <div class="road-line"></div>
+      <div class="road-line"></div>
+      <div class="road-line"></div>
+    </div>
+    <nav>
+      <div class="logo">Fuel<span>IQ</span></div>
+      <div class="nav-tag">Cost Intelligence</div>
+    </nav>
+    <div class="hero-content">
+      <div class="hero-eyebrow">THE REAL COST OF YOUR DRIVE</div>
+      <h1 class="hero-title">
+        <span class="line">DIESEL.</span>
+        <span class="line accent">PETROL.</span>
+        <span class="line">EV.</span>
+      </h1>
+      <p class="hero-sub">Input your driving habits. Get the true annual cost breakdown — fuel, maintenance, depreciation, and more. Side by side.</p>
+      <button class="cta-btn" onclick="scrollToCalc()">
+        <span>Start Calculating</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="hero-cars">
+      <div class="car-pill diesel">⛽ DIESEL</div>
+      <div class="car-pill petrol">🔴 PETROL</div>
+      <div class="car-pill ev">⚡ ELECTRIC</div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR SECTION -->
+  <section id="calculator">
+    <div class="calc-container">
+      <div class="section-label">01 — YOUR INPUTS</div>
+      <h2 class="section-title">Tell us about your drive</h2>
+
+      <!-- STEP TABS -->
+      <div class="steps-nav">
+        <button class="step-btn active" data-step="1">Usage</button>
+        <div class="step-divider"></div>
+        <button class="step-btn" data-step="2">Fuel & Energy</button>
+        <div class="step-divider"></div>
+        <button class="step-btn" data-step="3">Vehicle Costs</button>
+      </div>
+
+      <!-- STEP 1: USAGE -->
+      <div class="step-panel active" id="step-1">
+        <div class="input-grid">
+          <div class="input-block">
+            <label>Daily Distance Driven</label>
+            <div class="input-row">
+              <input type="number" id="daily_km" placeholder="40" min="1" max="1000" />
+              <span class="unit">km / day</span>
+            </div>
+          </div>
+          <div class="input-block">
+            <label>Driving Days per Week</label>
+            <div class="slider-wrap">
+              <input type="range" id="drive_days" min="1" max="7" value="5" />
+              <span class="slider-val" id="drive_days_val">5 days</span>
+            </div>
+          </div>
+          <div class="input-block full">
+            <label>Primary Driving Type</label>
+            <div class="toggle-group" id="drive_type">
+              <button class="toggle-btn active" data-val="city">🏙 City</button>
+              <button class="toggle-btn" data-val="highway">🛣 Highway</button>
+              <button class="toggle-btn" data-val="mixed">🔀 Mixed</button>
+            </div>
+          </div>
+        </div>
+        <button class="next-btn" onclick="nextStep(2)">Next: Fuel & Energy →</button>
+      </div>
+
+      <!-- STEP 2: FUEL & ENERGY -->
+      <div class="step-panel" id="step-2">
+        <div class="vehicle-cols">
+          <!-- Diesel -->
+          <div class="vehicle-card diesel-card">
+            <div class="v-header">⛽ Diesel</div>
+            <div class="input-block">
+              <label>Fuel Price</label>
+              <div class="input-row">
+                <span class="currency">₹</span>
+                <input type="number" id="diesel_price" placeholder="90" min="1" />
+                <span class="unit">/ litre</span>
+              </div>
+            </div>
+            <div class="input-block">
+              <label>Fuel Efficiency</label>
+              <div class="input-row">
+                <input type="number" id="diesel_mileage" placeholder="18" min="1" />
+                <span class="unit">km / litre</span>
+              </div>
+            </div>
+          </div>
+          <!-- Petrol -->
+          <div class="vehicle-card petrol-card">
+            <div class="v-header">🔴 Petrol</div>
+            <div class="input-block">
+              <label>Fuel Price</label>
+              <div class="input-row">
+                <span class="currency">₹</span>
+                <input type="number" id="petrol_price" placeholder="100" min="1" />
+                <span class="unit">/ litre</span>
+              </div>
+            </div>
+            <div class="input-block">
+              <label>Fuel Efficiency</label>
+              <div class="input-row">
+                <input type="number" id="petrol_mileage" placeholder="14" min="1" />
+                <span class="unit">km / litre</span>
+              </div>
+            </div>
+          </div>
+          <!-- EV -->
+          <div class="vehicle-card ev-card">
+            <div class="v-header">⚡ Electric</div>
+            <div class="input-block">
+              <label>Electricity Cost</label>
+              <div class="input-row">
+                <span class="currency">₹</span>
+                <input type="number" id="ev_tariff" placeholder="8" min="1" />
+                <span class="unit">/ kWh</span>
+              </div>
+            </div>
+            <div class="input-block">
+              <label>Range Efficiency</label>
+              <div class="input-row">
+                <input type="number" id="ev_efficiency" placeholder="6" min="1" />
+                <span class="unit">km / kWh</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="step-btns">
+          <button class="back-btn" onclick="nextStep(1)">← Back</button>
+          <button class="next-btn" onclick="nextStep(3)">Next: Vehicle Costs →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: VEHICLE COSTS -->
+      <div class="step-panel" id="step-3">
+        <div class="vehicle-cols">
+          <div class="vehicle-card diesel-card">
+            <div class="v-header">⛽ Diesel</div>
+            <div class="input-block">
+              <label>Purchase Price</label>
+              <div class="input-row"><span class="currency">₹</span><input type="number" id="diesel_price_v" placeholder="1200000" /><span class="unit">total</span></div>
+            </div>
+            <div class="input-block">
+              <label>Annual Insurance</label>
+              <div class="input-row"><span class="currency">₹</span><input type="number" id="diesel_insurance" placeholder="25000" /></div>
+            </div>
+            <div class="input-block">
+              <label>Annual Maintenance</label>
+              <div class="input-row"><span class="currency">₹</span><input type="number" id="diesel_maintenance" placeholder="18000" /></div>
+            </div>
+          </div>
+          <div class="vehicle-card petrol-card">
+            <div class="v-header">🔴 Petrol</div>
+            <div class="input-block">
+              <label>Purchase Price</label>
+              <div class="input-row"><span class="currency">₹</span><input type="number" id="petrol_price_v" placeholder="1100000" /><span class="unit">total</span></div>
+            </div>
+            <div class="input-block">
+              <label>Annual Insurance</label>
+              <div class="input-row"><span class="currency">₹</span><input type="number" id="petrol_insurance" placeholder="22000" /></div>
+            </div>
+            <div class="input-block">
+              <label>Annual Maintenance</label>
+              <div class="input-row"><span class="currency">₹</span><input type="number" id="petrol_maintenance" placeholder="14000" /></div>
+            </div>
+          </div>
+          <div class="vehicle-card ev-card">
+            <div class="v-header">⚡ Electric</div>
+            <div class="input-block">
+              <label>Purchase Price</label>
+              <div class="input-row"><span class="currency">₹</span><input type="number" id="ev_price_v" placeholder="1800000" /><span class="unit">total</span></div>
+            </div>
+            <div class="input-block">
+              <label>Annual Insurance</label>
+              <div class="input-row"><span class="currency">₹</span><input type="number" id="ev_insurance" placeholder="30000" /></div>
+            </div>
+            <div class="input-block">
+              <label>Annual Maintenance</label>
+              <div class="input-row"><span class="currency">₹</span><input type="number" id="ev_maintenance" placeholder="8000" /></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="depreciation-row">
+          <div class="input-block small">
+            <label>Years to Own</label>
+            <div class="slider-wrap">
+              <input type="range" id="ownership_years" min="1" max="15" value="5" />
+              <span class="slider-val" id="ownership_years_val">5 years</span>
+            </div>
+          </div>
+          <div class="input-block small">
+            <label>Annual Depreciation</label>
+            <div class="slider-wrap">
+              <input type="range" id="depreciation" min="5" max="25" value="15" />
+              <span class="slider-val" id="depreciation_val">15%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-btns">
+          <button class="back-btn" onclick="nextStep(2)">← Back</button>
+          <button class="calculate-btn" onclick="calculate()">
+            <span>⚡ Calculate Now</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS SECTION -->
+  <section id="results" class="hidden">
+    <div class="results-container">
+      <div class="section-label">02 — RESULTS</div>
+      <h2 class="section-title">Your Cost Breakdown</h2>
+
+      <!-- WINNER BANNER -->
+      <div class="winner-banner" id="winner-banner"></div>
+
+      <!-- ANNUAL COST CARDS -->
+      <div class="result-cards" id="result-cards"></div>
+
+      <!-- DETAILED BREAKDOWN -->
+      <div class="breakdown-section">
+        <div class="section-label">03 — BREAKDOWN</div>
+        <h3 class="breakdown-title">Annual Cost Components</h3>
+        <div class="bar-chart" id="bar-chart"></div>
+      </div>
+
+      <!-- 5-YEAR PROJECTION -->
+      <div class="projection-section">
+        <div class="section-label">04 — PROJECTION</div>
+        <h3 class="breakdown-title">Total Cost of Ownership</h3>
+        <div class="projection-chart" id="projection-chart"></div>
+        <div class="projection-legend">
+          <span class="legend-dot diesel-dot"></span> Diesel
+          <span class="legend-dot petrol-dot"></span> Petrol
+          <span class="legend-dot ev-dot"></span> Electric
+        </div>
+      </div>
+
+      <!-- CO2 SECTION -->
+      <div class="co2-section">
+        <div class="section-label">05 — ENVIRONMENT</div>
+        <h3 class="breakdown-title">Annual CO₂ Emissions</h3>
+        <div class="co2-cards" id="co2-cards"></div>
+      </div>
+
+      <button class="recalc-btn" onclick="recalculate()">↺ Recalculate</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="logo">Fuel<span>IQ</span></div>
+      <p>Estimates based on your inputs. Actual costs may vary.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
